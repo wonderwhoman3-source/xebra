@@ -27,10 +27,11 @@ describe("GET /api/recipient", () => {
   it("returns exists when RPC returns a Token Program account", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(JSON.stringify({ result: { value: { owner: TOKEN_PROGRAM } } }), {
-          status: 200,
-        }),
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ result: { value: { owner: TOKEN_PROGRAM } } }), {
+            status: 200,
+          }),
       ),
     );
     const res = await GET(new Request(`http://localhost/api/recipient?owner=${OWNER}`));
@@ -40,7 +41,10 @@ describe("GET /api/recipient", () => {
   });
 
   it("returns unknown when upstream RPC is down or times out", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("err", { status: 503 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("err", { status: 503 })),
+    );
     const down = (await (
       await GET(new Request(`http://localhost/api/recipient?owner=${OWNER}`))
     ).json()) as { status: string };
